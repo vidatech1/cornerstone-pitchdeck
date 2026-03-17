@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cornerstone — VidaTech Investor Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #060b11;
+    --surface: #0d1825;
+    --surface2: #111f30;
+    --border: rgba(212,148,58,0.15);
+    --border2: rgba(212,148,58,0.3);
+    --accent: #d4943a;
+    --accent2: #e8a84a;
+    --accent3: rgba(212,148,58,0.08);
+    --text: #f0e8dc;
+    --sub: #c4b8a8;
+    --muted: #7a7060;
+    --positive: #22c55e;
+    --negative: #dc2626;
+    --info: #3b82f6;
+    --gold-glow: 0 0 60px rgba(212,148,58,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── SCROLL PROGRESS ─── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    z-index: 1000;
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 60px;
+    background: rgba(6,11,17,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .nav-logo .logo-blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 2px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-logo .b { background: var(--accent); border-radius: 2px; }
+  .nav-logo .b.top { grid-column: 1 / 3; height: 8px; }
+  .nav-logo .b.bl { height: 8px; }
+  .nav-logo .b.br { height: 8px; }
+
+  .nav-pill {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: orb-pulse 8s ease-in-out infinite;
+  }
+
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,148,58,0.15) 0%, transparent 70%);
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .orb-2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%);
+    bottom: 100px; right: -100px;
+    animation-delay: -3s;
+  }
+
+  @keyframes orb-pulse {
+    0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent3);
+    border: 1px solid var(--border2);
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fade-up 0.8s ease-out both;
+  }
+
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--positive);
+    border-radius: 50%;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 7vw, 88px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    animation: fade-up 0.8s ease-out 0.1s both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: clamp(18px, 2.5vw, 26px);
+    color: var(--sub);
+    font-weight: 300;
+    max-width: 640px;
+    margin: 16px auto 48px;
+    line-height: 1.5;
+    animation: fade-up 0.8s ease-out 0.2s both;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fade-up 0.8s ease-out 0.3s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #060b11;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    box-shadow: 0 4px 24px rgba(212,148,58,0.3);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(212,148,58,0.4);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--sub);
+    border: 1px solid var(--border2);
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fade-up 1s ease-out 1s both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scroll-down 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-down {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ─── STAT STRIP ─── */
+  .stat-strip {
+    display: flex;
+    align-items: stretch;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .stat-item {
+    flex: 1;
+    padding: 32px 24px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: var(--surface2); }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ─── SECTION LAYOUTS ─── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section-pad { padding: 100px 0; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .section-body {
+    font-size: 17px;
+    color: var(--sub);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-top: 16px;
+  }
+
+  /* ─── PROBLEM SECTION ─── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .problem-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .problem-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--gold-glow);
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .problem-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--accent);
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .problem-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .problem-desc { font-size: 15px; color: var(--sub); line-height: 1.6; }
+
+  /* ─── SOLUTION / DEMO ─── */
+  .demo-phone {
+    width: 280px;
+    height: 520px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 36px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6), var(--gold-glow);
+    flex-shrink: 0;
+  }
+
+  .phone-screen {
+    padding: 16px 14px;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .phone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .phone-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .phone-badge {
+    font-size: 10px;
+    background: rgba(34,197,94,0.15);
+    color: var(--positive);
+    border: 1px solid rgba(34,197,94,0.3);
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+
+  .phone-score {
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .gauge-wrap {
+    position: relative;
+    width: 140px;
+    height: 80px;
+    margin: 0 auto 12px;
+  }
+
+  .gauge-wrap svg { width: 140px; height: 80px; }
+
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .score-lbl { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .phone-cards { display: flex; flex-direction: column; gap: 8px; }
+
+  .mini-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mini-card-left { font-size: 12px; color: var(--sub); }
+  .mini-card-right { font-size: 13px; font-weight: 600; }
+  .mini-card-right.pos { color: var(--positive); }
+  .mini-card-right.neg { color: var(--negative); }
+
+  .solution-copy { flex: 1; }
+
+  .feature-list { list-style: none; margin-top: 32px; }
+
+  .feature-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--accent3);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .feature-text h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .feature-text p { font-size: 14px; color: var(--sub); line-height: 1.5; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  /* ─── MARKET ─── */
+  .market-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .market-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .market-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--gold-glow);
+  }
+
+  .market-card.highlight {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(212,148,58,0.05) 100%);
+  }
+
+  .market-size {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .market-name {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 8px 0 12px;
+    display: block;
+  }
+
+  .market-desc { font-size: 14px; color: var(--sub); line-height: 1.5; }
+
+  /* ─── CHART ─── */
+  .chart-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .chart-wrap {
+    margin-top: 48px;
+    position: relative;
+  }
+
+  .chart-container { width: 100%; height: 280px; position: relative; }
+
+  .chart-y-labels {
+    position: absolute;
+    left: 0; top: 0; bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    width: 50px;
+  }
+
+  .chart-inner { position: absolute; left: 60px; right: 0; top: 0; bottom: 40px; }
+
+  .chart-svg { width: 100%; height: 100%; overflow: visible; }
+
+  .chart-x-labels {
+    position: absolute;
+    left: 60px; right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    height: 36px;
+    align-items: flex-end;
+  }
+
+  .chart-legend {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--sub);
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── MOAT ─── */
+  .moat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .moat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    transition: border-color 0.3s;
+  }
+
+  .moat-card:hover { border-color: var(--accent); }
+
+  .moat-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .moat-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .moat-text { font-size: 14px; color: var(--sub); line-height: 1.55; }
+
+  /* ─── ECOSYSTEM ─── */
+  .ecosystem-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-top: 60px;
+    flex-wrap: wrap;
+  }
+
+  .eco-node {
+    text-align: center;
+    padding: 32px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 180px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .eco-node:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--gold-glow);
+    border-color: var(--accent);
+  }
+
+  .eco-node.current { border-color: var(--accent); background: rgba(212,148,58,0.06); }
+
+  .eco-icon { font-size: 32px; margin-bottom: 10px; }
+
+  .eco-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--accent);
+  }
+
+  .eco-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  .eco-status {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .eco-status.live {
+    background: rgba(34,197,94,0.15);
+    color: var(--positive);
+    border: 1px solid rgba(34,197,94,0.3);
+  }
+
+  .eco-status.soon {
+    background: rgba(245,158,11,0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245,158,11,0.3);
+  }
+
+  .eco-arrow {
+    font-size: 28px;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin: 0 8px;
+    padding-bottom: 40px;
+  }
+
+  /* ─── MISSION ─── */
+  #mission {
+    text-align: center;
+    padding: 120px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #mission::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(212,148,58,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .mission-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 44px);
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.3;
+    max-width: 800px;
+    margin: 0 auto 24px;
+    color: var(--text);
+  }
+
+  .mission-source { font-size: 14px; color: var(--muted); letter-spacing: 0.05em; }
+
+  .divider-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 32px auto;
+  }
+
+  /* ─── ASK ─── */
+  .ask-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .ask-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+  }
+
+  .ask-card.main {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--surface), rgba(212,148,58,0.05));
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .ask-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+    margin: 12px 0;
+  }
+
+  .use-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+
+  .use-row:last-child { border-bottom: none; }
+  .use-row span { color: var(--sub); }
+  .use-row strong { color: var(--accent); }
+
+  .milestone-list { list-style: none; }
+
+  .milestone-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .milestone-item:last-child { border-bottom: none; }
+
+  .m-check {
+    width: 22px; height: 22px;
+    background: rgba(34,197,94,0.15);
+    border: 1px solid rgba(34,197,94,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--positive);
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 60px 40px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a { font-size: 13px; color: var(--sub); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-copy { font-size: 12px; color: var(--muted); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── CHART ANIMATION ─── */
+  .chart-path {
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+    transition: stroke-dashoffset 2.5s ease;
+  }
+
+  .chart-path.animated { stroke-dashoffset: 0; }
+
+  /* ─── COUNTER ANIMATION ─── */
+  .counter { display: inline-block; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .container { padding: 0 20px; }
+    .two-col, .problem-grid, .market-grid, .moat-grid, .ask-grid { grid-template-columns: 1fr; }
+    .ask-card.main { grid-column: 1; }
+    .demo-phone { width: 240px; height: 420px; margin: 0 auto; }
+    .ecosystem-flow { gap: 8px; }
+    .eco-node { width: 140px; padding: 20px 16px; }
+    .eco-arrow { display: none; }
+    .stat-strip { flex-wrap: wrap; }
+    .stat-item { min-width: 50%; }
+  }
+
+  /* Horizontal rule */
+  hr { border: none; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-blocks">
+      <div class="b top"></div>
+      <div class="b bl"></div>
+      <div class="b br"></div>
+    </div>
+    Cornerstone
+  </div>
+  <div class="nav-pill">Investor Brief · 2026</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Alpha · Live · Growing
+  </div>
+
+  <h1 class="hero-title">
+    Every person deserves<br>
+    <em>financial clarity.</em>
+  </h1>
+
+  <p class="hero-sub">
+    Cornerstone is the private, offline-first wealth platform built for people who demand full data ownership — from working families to high-net-worth individuals.
+  </p>
+
+  <div class="hero-cta-group">
+    <a href="#problem" class="btn-primary">See the Opportunity</a>
+    <a href="#ask" class="btn-ghost">The Investment Ask</a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip reveal">
+  <div class="stat-item">
+    <span class="stat-num"><span class="counter" data-target="127">0</span>M</span>
+    <span class="stat-label">Americans with no wealth tracking tool</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">$<span class="counter" data-target="84">0</span>T</span>
+    <span class="stat-label">Total U.S. household wealth</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num"><span class="counter" data-target="0">0</span></span>
+    <span class="stat-label" style="font-size:10px;">Apps with true offline + privacy-first wealth tracking</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num"><span class="counter" data-target="10">0</span>x</span>
+    <span class="stat-label">More data breaches since 2019</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem" class="section-pad">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">The Problem</div>
+      <h2 class="section-title">The tools that exist<br><em>betray the people they serve.</em></h2>
+      <p class="section-body">Every major finance app — Mint, YNAB, Empower — sends your data to servers, sells your behavior, and breaks when Wi-Fi does. For HNW individuals, this isn't just inconvenient. It's a liability.</p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="problem-num">01</div>
+        <h3 class="problem-title">Your wealth is their product</h3>
+        <p class="problem-desc">Traditional fintech apps monetize user financial data through advertising, data brokerage, and affiliate referrals. Your net worth funds their growth.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-num">02</div>
+        <h3 class="problem-title">Offline? You're locked out</h3>
+        <p class="problem-desc">Cloud-dependent apps are unavailable during network outages — exactly when financial stress peaks. Cornerstone works on an airplane, a rural ranch, or a private yacht.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-num">03</div>
+        <h3 class="problem-title">No tool serves the whole picture</h3>
+        <p class="problem-desc">Stocks. Crypto. Real estate. Vehicles. Precious metals. Goldbacks. No single app tracks all asset classes with live prices and a unified wealth score.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-num">04</div>
+        <h3 class="problem-title">The wealth gap starts with clarity</h3>
+        <p class="problem-desc">Wealthy families have advisors. Everyone else has spreadsheets. Cornerstone democratizes the financial clarity that was once reserved for the top 1%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container section-pad">
+    <div class="two-col">
+      <div class="solution-copy reveal">
+        <div class="section-label">The Solution</div>
+        <h2 class="section-title">A private wealth<br><em>advisor in your pocket.</em></h2>
+        <p class="section-body">Cornerstone is a Progressive Web App that runs entirely on-device. No cloud, no ads, no data brokers. Just a beautiful, reliable tool that helps every person understand their financial position — and build toward their God-given potential.</p>
+
+        <ul class="feature-list">
+          <li class="feature-item reveal">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-text">
+              <h4>Zero data leaves the device</h4>
+              <p>All financial data stored in IndexedDB. Backup to a folder you choose. PIN-locked. No server ever sees your net worth.</p>
+            </div>
+          </li>
+          <li class="feature-item reveal">
+            <div class="feature-icon">📡</div>
+            <div class="feature-text">
+              <h4>Live prices, offline resilience</h4>
+              <p>Yahoo Finance, CoinGecko, and metals.live power real-time valuations. Network down? Last known values preserved. Never crashes.</p>
+            </div>
+          </li>
+          <li class="feature-item reveal">
+            <div class="feature-icon">📊</div>
+            <div class="feature-text">
+              <h4>The Wealth Score Engine</h4>
+              <p>A 0–100 composite score across emergency fund, debt ratio, investment rate, net worth, and diversification. Honest. Actionable. Empowering.</p>
+            </div>
+          </li>
+          <li class="feature-item reveal">
+            <div class="feature-icon">⛓️</div>
+            <div class="feature-text">
+              <h4>Web3 layer in development (v7)</h4>
+              <p>Sign In With Solana. Stablecoin cash flow tracking. On-chain wealth scoring. The first privacy-first DeFi coaching platform.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- PHONE MOCKUP -->
+      <div style="display:flex; justify-content:center; align-items:center;" class="reveal">
+        <div class="demo-phone">
+          <div class="phone-screen">
+            <div class="phone-header">
+              <div class="phone-title">Cornerstone</div>
+              <div class="phone-badge">● Live</div>
+            </div>
+
+            <div class="phone-score">
+              <div style="font-size:11px; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:12px;">Wealth Score</div>
+              <!-- SVG Gauge -->
+              <div class="gauge-wrap">
+                <svg viewBox="0 0 140 80" class="gauge-wrap">
+                  <path d="M 15 75 A 55 55 0 0 1 125 75" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8" stroke-linecap="round"/>
+                  <path id="gauge-fill" d="M 15 75 A 55 55 0 0 1 125 75" fill="none" stroke="url(#gaugeGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="172" stroke-dashoffset="172"/>
+                  <defs>
+                    <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#dc2626"/>
+                      <stop offset="50%" stop-color="#f59e0b"/>
+                      <stop offset="100%" stop-color="#22c55e"/>
+                    </linearGradient>
+                  </defs>
+                  <text x="70" y="62" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-weight="700" fill="#f0e8dc" id="gauge-num">0</text>
+                  <text x="70" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#7a7060">WEALTH SCORE</text>
+                </svg>
+              </div>
+              <div style="display:flex; gap:16px; justify-content:center; font-size:11px; color:var(--muted);">
+                <span>Net Worth: <span style="color:var(--accent)">$284,500</span></span>
+              </div>
+            </div>
+
+            <div style="font-size:10px; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px; margin-top:4px;">Holdings</div>
+            <div class="phone-cards">
+              <div class="mini-card">
+                <div class="mini-card-left">📈 Equities</div>
+                <div class="mini-card-right pos">$142,300</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-card-left">🏠 Real Estate</div>
+                <div class="mini-card-right pos">$95,000</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-card-left">₿ Crypto</div>
+                <div class="mini-card-right pos">$28,400</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-card-left">🥇 Metals</div>
+                <div class="mini-card-right pos">$18,800</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-card-left">💳 Debt</div>
+                <div class="mini-card-right neg">-$18,200</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET SIZE -->
+<section id="market" class="section-pad">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Market Opportunity</div>
+      <h2 class="section-title">A trillion-dollar blind spot<br><em>waiting to be served.</em></h2>
+    </div>
+
+    <div class="market-grid">
+      <div class="market-card reveal">
+        <span class="market-size">$127B</span>
+        <span class="market-name">Personal Finance Software</span>
+        <p class="market-desc">Global addressable market by 2028 — growing 5.7% annually as financial self-management becomes mainstream.</p>
+      </div>
+      <div class="market-card highlight reveal">
+        <span class="market-size">$2.4T</span>
+        <span class="market-name">HNW Wealth Management</span>
+        <p class="market-desc">High-net-worth individuals actively seeking privacy-first tools. Our primary target. Highest LTV, strongest referral velocity.</p>
+      </div>
+      <div class="market-card reveal">
+        <span class="market-size">$67B</span>
+        <span class="market-name">DeFi Wealth Tools</span>
+        <p class="market-desc">Emerging Web3 layer with zero dominant consumer privacy platform. Our v7 Solana integration targets this white space directly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH CHART -->
+<section class="chart-section section-pad">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Projected Trajectory</div>
+      <h2 class="section-title">The revenue path to<br><em>$1M ARR.</em></h2>
+    </div>
+
+    <div class="chart-wrap reveal">
+      <div class="chart-container">
+        <div class="chart-y-labels">
+          <span>$1M</span>
+          <span>$750K</span>
+          <span>$500K</span>
+          <span>$250K</span>
+          <span>$0</span>
+        </div>
+        <div class="chart-inner">
+          <svg class="chart-svg" viewBox="0 0 800 240" preserveAspectRatio="none">
+            <!-- Grid lines -->
+            <line x1="0" y1="0" x2="800" y2="0" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="60" x2="800" y2="60" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="120" x2="800" y2="120" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="180" x2="800" y2="180" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="240" x2="800" y2="240" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+            <!-- Area fill - ARR -->
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d4943a" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#d4943a" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="areaGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Area ARR -->
+            <path d="M 0 240 L 0 230 C 133 224, 200 215, 267 200 C 333 185, 400 165, 467 130 C 533 95, 600 55, 667 24 L 800 0 L 800 240 Z" fill="url(#areaGrad)" class="chart-path animated"/>
+
+            <!-- Area Users -->
+            <path d="M 0 240 L 0 235 C 133 232, 200 228, 267 220 C 333 210, 400 195, 467 170 C 533 145, 600 110, 667 75 L 800 40 L 800 240 Z" fill="url(#areaGrad2)" class="chart-path animated"/>
+
+            <!-- Line ARR -->
+            <path d="M 0 230 C 133 224, 200 215, 267 200 C 333 185, 400 165, 467 130 C 533 95, 600 55, 667 24 L 800 0" fill="none" stroke="#d4943a" stroke-width="2.5" stroke-linecap="round" class="chart-path"/>
+
+            <!-- Line Users -->
+            <path d="M 0 235 C 133 232, 200 228, 267 220 C 333 210, 400 195, 467 170 C 533 145, 600 110, 667 75 L 800 40" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4" class="chart-path"/>
+
+            <!-- Current position marker -->
+            <circle cx="134" cy="224" r="5" fill="#d4943a"/>
+            <line x1="134" y1="0" x2="134" y2="240" stroke="rgba(212,148,58,0.3)" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="140" y="18" font-family="Inter, sans-serif" font-size="9" fill="#d4943a">NOW</text>
+          </svg>
+        </div>
+        <div class="chart-x-labels">
+          <span>Q1 '26</span>
+          <span>Q2 '26</span>
+          <span>Q3 '26</span>
+          <span>Q4 '26</span>
+          <span>Q1 '27</span>
+          <span>Q2 '27</span>
+          <span>Q3 '27</span>
+        </div>
+      </div>
+
+      <div class="chart-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#d4943a"></div>
+          Annual Recurring Revenue
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#3b82f6"></div>
+          Paid Subscribers
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITIVE MOAT -->
+<section class="section-pad">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Competitive Moat</div>
+      <h2 class="section-title">Why no one can<br><em>easily replicate this.</em></h2>
+    </div>
+
+    <div class="moat-grid">
+      <div class="moat-card reveal">
+        <div class="moat-icon">🏛️</div>
+        <div class="moat-title">Values-Driven Brand</div>
+        <p class="moat-text">Christian biblical principles + financial stewardship creates a deeply loyal, word-of-mouth community that fintech giants cannot authentically replicate.</p>
+      </div>
+      <div class="moat-card reveal">
+        <div class="moat-icon">🔐</div>
+        <div class="moat-title">Privacy Architecture</div>
+        <p class="moat-text">IndexedDB + File System Access API = zero cloud dependency. Rebuilding this from a cloud-first architecture requires a complete rewrite — not a feature sprint.</p>
+      </div>
+      <div class="moat-card reveal">
+        <div class="moat-icon">⛓️</div>
+        <div class="moat-title">Web3 First-Mover</div>
+        <p class="moat-text">No consumer app combines traditional wealth tracking with Solana wallet identity, stablecoin budgeting, and on-chain wealth scoring in one privacy-first experience.</p>
+      </div>
+      <div class="moat-card reveal">
+        <div class="moat-icon">🌐</div>
+        <div class="moat-title">Full-Spectrum Asset Coverage</div>
+        <p class="moat-text">Stocks, ETFs, crypto, gold, silver, platinum, palladium, goldbacks, real estate, vehicles, collections. No single competitor tracks all of these with live pricing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);" class="section-pad">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label">The VidaTech Ecosystem</div>
+      <h2 class="section-title">One platform. <em>Every dimension of life.</em></h2>
+      <p class="section-body" style="margin: 16px auto 0; text-align:center;">Cornerstone is the flagship. Each app feeds the ecosystem — and every user in one app is a natural prospect for the next.</p>
+    </div>
+
+    <div class="ecosystem-flow">
+      <div class="eco-node current reveal">
+        <div class="eco-icon">🏛️</div>
+        <div class="eco-name">Cornerstone</div>
+        <p class="eco-desc">Wealth tracking, scoring, projections</p>
+        <div class="eco-status live">Live Alpha</div>
+      </div>
+      <div class="eco-arrow reveal">→</div>
+      <div class="eco-node reveal">
+        <div class="eco-icon">📋</div>
+        <div class="eco-name">VidaTrack</div>
+        <p class="eco-desc">Project + life management</p>
+        <div class="eco-status soon">In Design</div>
+      </div>
+      <div class="eco-arrow reveal">→</div>
+      <div class="eco-node reveal">
+        <div class="eco-icon">⛓️</div>
+        <div class="eco-name">Web3 Layer</div>
+        <p class="eco-desc">Solana identity, DeFi coaching</p>
+        <div class="eco-status soon">v7 Active</div>
+      </div>
+      <div class="eco-arrow reveal">→</div>
+      <div class="eco-node reveal">
+        <div class="eco-icon">🤝</div>
+        <div class="eco-name">VidaCoach</div>
+        <p class="eco-desc">Financial advisor platform</p>
+        <div class="eco-status soon">Planned</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION STATEMENT -->
+<section id="mission">
+  <div class="container">
+    <div class="divider-line"></div>
+    <blockquote class="mission-quote reveal">
+      "Give every person — from working-class families to high-net-worth individuals — a private, elegant, and reliable tool to understand their wealth, track their trajectory, and make decisions with confidence."
+    </blockquote>
+    <p class="mission-source reveal">— VidaTech Mission Statement</p>
+    <div class="divider-line"></div>
+    <p class="reveal" style="font-size:16px; color:var(--sub); max-width:600px; margin:0 auto; text-align:center; line-height:1.7;">
+      We believe financial clarity is not a luxury. It is a right. Proverbs 21:5 — <em style="color:var(--accent)">"The plans of the diligent lead to profit."</em> We build the tools that make diligence possible.
+    </p>
+  </div>
+</section>
+
+<!-- THE ASK -->
+<section id="ask" class="section-pad">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">The Investment Opportunity</div>
+      <h2 class="section-title">Join us at the<br><em>foundation layer.</em></h2>
+    </div>
+
+    <div class="ask-grid">
+      <div class="ask-card main reveal">
+        <div class="section-label" style="margin-bottom:8px;">Seed Round</div>
+        <span class="ask-amount">$150K</span>
+        <p style="color:var(--sub); font-size:15px; max-width:500px; margin:0 auto 32px;">Angel raise to accelerate Cornerstone v1.0 launch, Web3 integration, and first commercial traction toward $20K/month revenue.</p>
+        <a href="mailto:invest@vidatech.com" class="btn-primary" style="font-size:16px; padding:18px 48px;">Request the Full Deck →</a>
+      </div>
+
+      <div class="ask-card reveal">
+        <h3 style="font-family:'Playfair Display',serif; font-size:20px; margin-bottom:24px;">Use of Funds</h3>
+        <div class="use-row">
+          <span>Product Development</span>
+          <strong>40%</strong>
+        </div>
+        <div class="use-row">
+          <span>Marketing & User Acquisition</span>
+          <strong>30%</strong>
+        </div>
+        <div class="use-row">
+          <span>Web3 / Solana Integration</span>
+          <strong>20%</strong>
+        </div>
+        <div class="use-row">
+          <span>Operations & Legal</span>
+          <strong>10%</strong>
+        </div>
+      </div>
+
+      <div class="ask-card reveal">
+        <h3 style="font-family:'Playfair Display',serif; font-size:20px; margin-bottom:24px;">18-Month Milestones</h3>
+        <ul class="milestone-list">
+          <li class="milestone-item">
+            <div class="m-check">✓</div>
+            <span>v1.0 public launch with premium subscription tier</span>
+          </li>
+          <li class="milestone-item">
+            <div class="m-check">✓</div>
+            <span>1,000 paid subscribers at $9.99–$29.99/month</span>
+          </li>
+          <li class="milestone-item">
+            <div class="m-check">✓</div>
+            <span>Web3 layer live — Solana wallet identity + stablecoin tracker</span>
+          </li>
+          <li class="milestone-item">
+            <div class="m-check">✓</div>
+            <span>B2B pilot with 3 financial advisors (white-label)</span>
+          </li>
+          <li class="milestone-item">
+            <div class="m-check">✓</div>
+            <span>$20K MRR — path to Series A clear</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Cornerstone · VidaTech</div>
+  <p class="footer-tagline">Build wealth that lasts.</p>
+  <div class="footer-links">
+    <a href="mailto:invest@vidatech.com">invest@vidatech.com</a>
+    <a href="#">Live Demo</a>
+    <a href="#">Full Deck (PDF)</a>
+  </div>
+  <p class="footer-copy">© 2026 VidaTech. Confidential — For Investor Use Only.</p>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = (h.scrollTop || document.body.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('progress-bar').style.width = p + '%';
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// Counter animation
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 1800;
+  const start = performance.now();
+  const update = (now) => {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target);
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target;
+  };
+  requestAnimationFrame(update);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.counter').forEach(animateCounter);
+      counterObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+counterObserver.observe(document.querySelector('.stat-strip'));
+
+// Gauge animation
+const gaugeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const fill = document.getElementById('gauge-fill');
+      const numEl = document.getElementById('gauge-num');
+      const totalLen = 172;
+      const target = 74; // score out of 100
+      const offset = totalLen - (target / 100 * totalLen);
+      
+      let start = null;
+      const animate = (ts) => {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / 1500, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        fill.style.strokeDashoffset = totalLen - (eased * (totalLen - offset));
+        numEl.textContent = Math.floor(eased * target);
+        if (p < 1) requestAnimationFrame(animate);
+        else numEl.textContent = target;
+      };
+      requestAnimationFrame(animate);
+      gaugeObserver.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+
+const phone = document.querySelector('.demo-phone');
+if (phone) gaugeObserver.observe(phone);
+
+// Chart animation on scroll
+const chartObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.chart-path').forEach(p => p.classList.add('animated'));
+      chartObserver.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const chartWrap = document.querySelector('.chart-wrap');
+if (chartWrap) chartObserver.observe(chartWrap);
+</script>
+</body>
+</html>
